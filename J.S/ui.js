@@ -39,12 +39,23 @@ function affichage(plants){
         priceElelment.textContent =plant.price  + "DH" 
 
         
-        let SupprimerCard = document.createElement("button")
-            SupprimerCard.textContent = "Supprimer"
-            SupprimerCard.setAttribute("data-id", plant.id)
-            SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
+    let SupprimerCard = document.createElement("button")
+        SupprimerCard.textContent = "Supprimer"
+        SupprimerCard.setAttribute("data-id", plant.id)
+        SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
+ 
+SupprimerCard.addEventListener("click",(e)=>{
+      plants =plants.filter((plant)=>  e.currentTarget.dataset.id !== plant.id)
+      affichage(plants)
+})
+
+        
 
     
+    
+
+
+
 containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment,SupprimerCard)
 
 affichagePlanete.append(containar)        
@@ -59,3 +70,5 @@ async function init() {
     }
 }
 init()
+
+
