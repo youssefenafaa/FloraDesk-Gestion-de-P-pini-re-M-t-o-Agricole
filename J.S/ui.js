@@ -71,4 +71,11 @@ async function init() {
 }
 init()
 
+let btnAjouter = document.querySelector("#but-Ajouter");
+
+let modalAjouter = new bootstrap.Modal(document.querySelector("#modalAjouter"));
+
+btnAjouter.addEventListener("click", () => {
+    modalAjouter.show();
+});
 
