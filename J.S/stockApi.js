@@ -10,3 +10,8 @@ return data
 }
 // loadData()
 
+export async function SupprimerPlant(id) {
+    const response = await axios.delete(`${API_URL}/plants/${id}` );
+    return response.data;
+}
+

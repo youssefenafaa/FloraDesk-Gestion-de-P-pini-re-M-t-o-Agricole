@@ -44,9 +44,17 @@ function affichage(plants){
         SupprimerCard.setAttribute("data-id", plant.id)
         SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
  
-SupprimerCard.addEventListener("click",(e)=>{
-      plants =plants.filter((plant)=>  e.currentTarget.dataset.id !== plant.id)
-      affichage(plants)
+SupprimerCard.addEventListener("click",async(e)=>{
+    let id=e.currentTarget.dataset.id
+    try{
+        await stockApi.SupprimerPlant(id)
+        data =data.filter((plant)=>  plant.id !== id)
+         affichage(data)
+    }
+    catch(error){
+     console.error(error)
+    }
+      
 })
 
         
