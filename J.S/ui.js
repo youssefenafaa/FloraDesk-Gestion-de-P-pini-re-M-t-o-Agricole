@@ -87,7 +87,9 @@ btnAjouter.addEventListener("click", () => {
 let form = document.querySelector("#formAjouter")
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
-
+    if(!validation()){
+        return
+    }
     let plant = createteCard()
     try {
         let newPlant = await stockApi.AjouterPlant(plant)
@@ -126,6 +128,68 @@ export function createteCard() {
     }
     return card
 
+}
+
+
+
+function validation() {
+
+    let name = document.querySelector("#name").value.trim();
+    let scientificName = document.querySelector("#scientificName").value.trim();
+    let image = document.querySelector("#image").value.trim();
+    let category = document.querySelector("#category").value.trim();
+    let exposition = document.querySelector("#exposition").value.trim();
+    let watering = document.querySelector("#watering").value.trim();
+    let quantity = document.querySelector("#quantity").value;
+    let price = document.querySelector("#price").value;
+
+    let regexName = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    let regexScientificName = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    let regexImage = /^https?:\/\/[^\s]+$/;
+    let regexText = /^[\p{L}\p{M}\d\s'’.,()/+-]+$/u;
+    let regexNumber = /^\d+(\.\d+)?$/;
+
+    if (!regexName.test(name)) {
+        alert("Nom invalide");
+        return false;
+    }
+
+    if (!regexScientificName.test(scientificName)) {
+        alert("Scientific name invalide");
+        return false;
+    }
+
+    if (!regexImage.test(image)) {
+        alert("Image URL invalide");
+        return false;
+    }
+
+    if (!regexText.test(category)) {
+        alert("Category invalide");
+        return false;
+    }
+
+    if (!regexText.test(exposition)) {
+        alert("Exposition invalide");
+        return false;
+    }
+
+    if (!regexText.test(watering)) {
+        alert("Watering invalide");
+        return false;
+    }
+
+    if (!regexNumber.test(quantity)) {
+        alert("Quantity invalide");
+        return false;
+    }
+
+    if (!regexNumber.test(price)) {
+        alert("Price invalide");
+        return false;
+    }
+
+    return true;
 }
 
 

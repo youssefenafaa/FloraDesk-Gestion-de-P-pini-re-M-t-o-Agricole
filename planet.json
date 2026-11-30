@@ -1330,6 +1330,17 @@
       "quantity": 5,
       "price": 12,
       "id": "3y6YUFlLEaY"
+    },
+    {
+      "name": "AA",
+      "scientificName": "youssefyoussef",
+      "image": "https://assets.goal.com/images/v3/getty-2241893179/crop/MM5DIOBUHA5DENZSG45G433XMU5DAORSGU2A====/GettyImages-2241893179.jpg",
+      "category": "12",
+      "exposition": "jour",
+      "watering": "jour",
+      "quantity": 5,
+      "price": 12,
+      "id": "It7rTEbxLqE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
