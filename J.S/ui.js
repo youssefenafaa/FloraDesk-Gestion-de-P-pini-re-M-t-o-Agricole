@@ -38,8 +38,14 @@ function affichage(plants){
           let priceElelment = document.createElement("p")
         priceElelment.textContent =plant.price  + "DH" 
 
+        
+        let SupprimerCard = document.createElement("button")
+            SupprimerCard.textContent = "Supprimer"
+            SupprimerCard.setAttribute("data-id", plant.id)
+            SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
+
     
-containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment)
+containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment,SupprimerCard)
 
 affichagePlanete.append(containar)        
 });
