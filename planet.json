@@ -1253,18 +1253,8 @@
       "quantity": "19",
       "price": "16",
       "id": "plt-117"
-    },
-    {
-      "name": "Youssef",
-      "scientificName": "youssef",
-      "image": "https://assets.goal.com/images/v3/getty-2241893179/crop/MM5DIOBUHA5DENZSG45G433XMU5DAORSGU2A====/GettyImages-2241893179.jpg",
-      "category": "jouer",
-      "exposition": "jour",
-      "watering": "jour",
-      "quantity": 5,
-      "price": 12,
-      "id": "3y6YUFlLEaY"
     }
+
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }
