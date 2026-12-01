@@ -12,17 +12,6 @@
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-003",
-      "name": "Basilic Grand Vert",
-      "scientificName": "Ocimum basilicum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 23,
-      "price": 19,
-      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-004",
       "name": "Basilic Pourpre",
       "scientificName": "Ocimum basilicum purpurascens",
@@ -1308,17 +1297,6 @@
       "quantity": 5,
       "price": 12,
       "id": "3y6YUFlLEaY"
-    },
-    {
-      "name": "AA",
-      "scientificName": "youssefyoussef",
-      "image": "https://assets.goal.com/images/v3/getty-2241893179/crop/MM5DIOBUHA5DENZSG45G433XMU5DAORSGU2A====/GettyImages-2241893179.jpg",
-      "category": "12",
-      "exposition": "jour",
-      "watering": "jour",
-      "quantity": 5,
-      "price": 12,
-      "id": "It7rTEbxLqE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

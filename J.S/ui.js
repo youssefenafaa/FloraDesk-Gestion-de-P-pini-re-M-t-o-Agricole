@@ -4,6 +4,15 @@ let data = []
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
+let modalAjouter = new bootstrap.Modal(document.querySelector("#modalAjouter"));
+
+
+// console.log(ButModifier)
+let butCree = document.querySelector("#butCree")
+let butEnregesterModifi = document.querySelector("#butEnregesterModifi")
+
+
+
 function affichage(plants) {
     document.querySelector(".affichage--planete").replaceChildren()
 
@@ -44,23 +53,35 @@ function affichage(plants) {
         SupprimerCard.setAttribute("data-id", plant.id)
         SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
 
-         let ModifierCard = document.createElement("button")
+        let ModifierCard = document.createElement("button")
         ModifierCard.textContent = "Modifier"
         ModifierCard.setAttribute("data-id", plant.id)
         ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
- 
-SupprimerCard.addEventListener("click",async(e)=>{
-    let id=e.currentTarget.dataset.id
-    try{
-        await stockApi.SupprimerPlant(id)
-        data =data.filter((plant)=>  plant.id !== id)
-         affichage(data)
-    }
-    catch(error){
-     console.error(error)
-    }
-      
+       
+        document.querySelectorAll(".ButModifier").forEach((but) => {
+         but.addEventListener("click", () => {
+          console.log("butt")
+        butCree.classList.add("hiden")
+        butEnregesterModifi.classList.remove("hiden")
+        modalAjouter.show()
+    })
+
+
 })
+  
+
+        SupprimerCard.addEventListener("click", async (e) => {
+            let id = e.currentTarget.dataset.id
+            try {
+                await stockApi.SupprimerPlant(id)
+                data = data.filter((plant) => plant.id !== id)
+                affichage(data)
+            }
+            catch (error) {
+                console.error(error)
+            }
+
+        })
 
 
 
@@ -69,10 +90,11 @@ SupprimerCard.addEventListener("click",async(e)=>{
 
 
 
-containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment,ModifierCard,SupprimerCard)
+        containar.append(imageElements, idElelment, NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, ModifierCard, SupprimerCard)
 
         affichagePlanete.append(containar)
     });
+
 }
 async function init() {
     try {
@@ -85,7 +107,7 @@ async function init() {
 init()
 
 
-function Modifier(){
 
-}
 
+
+    
