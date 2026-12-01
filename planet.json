@@ -1,17 +1,6 @@
 {
   "plants": [
     {
-      "id": "plt-001",
-      "name": "Menthe Verte",
-      "scientificName": "Mentha spicata",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Fréquent",
-      "quantity": 46,
-      "price": 15,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-002",
       "name": "Menthe Poivrée",
       "scientificName": "Mentha piperita",

@@ -43,6 +43,11 @@ function affichage(plants){
         SupprimerCard.textContent = "Supprimer"
         SupprimerCard.setAttribute("data-id", plant.id)
         SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
+
+         let ModifierCard = document.createElement("button")
+        ModifierCard.textContent = "Modifier"
+        ModifierCard.setAttribute("data-id", plant.id)
+        ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
  
 SupprimerCard.addEventListener("click",async(e)=>{
     let id=e.currentTarget.dataset.id
@@ -64,7 +69,7 @@ SupprimerCard.addEventListener("click",async(e)=>{
 
 
 
-containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment,SupprimerCard)
+containar.append(imageElements,idElelment,NameElelment,scientificNameElelment,categoryElelment,expositionElelment,wateringElelment,quantityElelment,priceElelment,ModifierCard,SupprimerCard)
 
 affichagePlanete.append(containar)        
 });
@@ -79,4 +84,8 @@ async function init() {
 }
 init()
 
+
+function Modifier(){
+
+}
 
