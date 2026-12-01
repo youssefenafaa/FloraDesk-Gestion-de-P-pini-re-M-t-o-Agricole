@@ -110,6 +110,8 @@
 
                         <form id="formAjouter">
 
+                             <input type="hidden" id="plantId">
+
                             <div class="mb-3">
                                 <label class="form-label">Nom</label>
                                 <input name="name" type="text" class="form-control" id="name" required>
@@ -117,7 +119,8 @@
 
                             <div class="mb-3">
                                 <label class="form-label">scientificName</label>
-                                <input name="scientificName" type="text" class="form-control" id="scientificName" required>
+                                <input name="scientificName" type="text" class="form-control" id="scientificName"
+                                    required>
                             </div>
 
                             <div class="mb-3">
@@ -142,7 +145,8 @@
 
                             <div class="mb-3">
                                 <label class="form-label">Quantité</label>
-                                <input name="quantity" type="number" class="form-control" id="quantity" min="0" required>
+                                <input name="quantity" type="number" class="form-control" id="quantity" min="0"
+                                    required>
                             </div>
 
                             <div class="mb-3">
@@ -150,13 +154,15 @@
                                 <input name="price" type="number" class="form-control" id="price" min="0" required>
                             </div>
 
-                            <button type="submit" class="btn btn-success w-100"id="butCree">
-                                Ajouter la plante
-                            </button>
-                             <button type="button" class="btn btn-success w-100 hiden"id="butEnregesterModifi">
-                               Sauvgarder La modification de la plante
-                            </button>
-                        </form>
+                           
+
+                               
+
+                                <button type="submit" class="btn btn-success w-100" id="butCree">
+                                    Ajouter la plante
+                                </button>
+                               
+                            </form>
 
                     </div>
                 </div>

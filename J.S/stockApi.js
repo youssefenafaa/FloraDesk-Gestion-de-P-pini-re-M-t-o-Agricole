@@ -38,15 +38,4 @@ export async function ModifierData(id,card) {
   
 }
 
-export let object={
-      id: "",
-      name: "",
-      scientificName: "",
-      category: "",
-      exposition:"",
-      watering: "",
-      quantity: 0,
-      price: 0,
-      image: ""
-    }
 

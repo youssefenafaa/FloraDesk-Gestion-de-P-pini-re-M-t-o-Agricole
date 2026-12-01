@@ -3,6 +3,7 @@ import * as stockApi from './stockApi.js'
 
 
 let affichagePlanete = document.querySelector(".affichage--planete")
+let butCree = document.querySelector("#butCree")
 
 function affichage(plants) {
     document.querySelector(".affichage--planete").replaceChildren()
@@ -53,10 +54,11 @@ function affichage(plants) {
 
         ModifierCard.addEventListener("click", async (e) => {
 
-            butCree.classList.add("hiden")
-            butEnregesterModifi.classList.remove("hiden")
+            let id = e.currentTarget.dataset.id
+
             let { data } = await stockApi.GetCard(e.currentTarget.dataset.id)
-            butEnregesterModifi.setAttribute("data-id", data.id)
+
+            document.querySelector("#plantId").value = data.id
             document.querySelector("#name").value = data.name
             document.querySelector("#scientificName").value = data.scientificName
             document.querySelector("#image").value = data.image
@@ -66,6 +68,8 @@ function affichage(plants) {
             document.querySelector("#quantity").value = data.quantity
             document.querySelector("#price").value = data.price
 
+            document.querySelector("#butCree").textContent = "Modifer la plante"
+
             modalAjouter.show()
 
         })
@@ -74,7 +78,8 @@ function affichage(plants) {
             let id = e.currentTarget.dataset.id
             try {
                 await stockApi.SupprimerPlant(id)
-                data = data.filter((plant) => plant.id !== id)
+
+             let data = await stockApi.loadData()
                 affichage(data)
             }
             catch (error) {
@@ -90,7 +95,7 @@ function affichage(plants) {
 
 
 
-        containar.append(imageElements,NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, ModifierCard, SupprimerCard)
+        containar.append(imageElements, NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, ModifierCard, SupprimerCard)
 
         affichagePlanete.append(containar)
     });
@@ -114,33 +119,65 @@ let btnAjouter = document.querySelector("#but-Ajouter");
 let modalAjouter = new bootstrap.Modal(document.querySelector("#modalAjouter"));
 
 btnAjouter.addEventListener("click", () => {
+
+    form.reset();
+
+    document.querySelector("#plantId").value = "";
+
+    document.querySelector("#butCree").textContent = "Ajouter la plante";
+
     modalAjouter.show();
+
 });
 
 
-let form = document.querySelector("#formAjouter")
+
+let form = document.querySelector("#formAjouter");
+
 form.addEventListener("submit", async (e) => {
+
     e.preventDefault();
+
     if (!validation()) {
-        return
+        return;
     }
-    let plant = createteCard()
+
+    let id = document.querySelector("#plantId").value;
+
+    let plant = createteCard();
+
     try {
-        let data = await stockApi.AjouterPlant(plant)
 
-        affichage(data)
+        if (id === "") {
 
-        form.reset()
-        modalAjouter.hide()
+            // Ajouter
+            await stockApi.AjouterPlant(plant);
+
+        } else {
+
+            // Modifier
+            await stockApi.ModifierData(id, plant);
+
+        }
+
+
+        let data = await stockApi.loadData();
+
+        affichage(data);
+
+        form.reset();
+
+        document.querySelector("#butCree").textContent = "Ajouter la plante";
+
+        modalAjouter.hide();
+
+    } catch (error) {
+
+        console.error(error);
+
     }
-    catch (error) {
-        console.error(error)
-    }
 
-
-
-
-})
+});
 
 
 
@@ -223,41 +260,8 @@ function validation() {
 
     return true;
 }
-let butCree = document.querySelector("#butCree")
-let butEnregesterModifi = document.querySelector("#butEnregesterModifi")
-
-butEnregesterModifi.addEventListener("click", async (e) => {
-
-    // console.log(e.currentTarget);
-
-    const plant = stockApi.object;
-
-    plant.name = document.querySelector("#name").value,
-        plant.scientificName = document.querySelector("#scientificName").value
-    plant.image = document.querySelector("#image").value
-    plant.category = document.querySelector("#category").value
-    plant.exposition = document.querySelector("#exposition").value
-    plant.watering = document.querySelector("#watering").value
-    plant.quantity = document.querySelector("#quantity").value
-    plant.price = document.querySelector("#price").value
 
 
-    let id = butEnregesterModifi.dataset.id
-    try {
-        await stockApi.ModifierData(id, plant)
-
-        const data = await stockApi.loadData();
-        affichage(data)
-
-        modalAjouter.hide()
-        butCree.classList.remove("hiden")
-        butEnregesterModifi.classList.add("hiden")
-
-    } catch (error) {
-        console.error(error)
-    }
-
-})
 
 
 
