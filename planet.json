@@ -7,8 +7,8 @@
       "category": "Aromatique",
       "exposition": "Mi-ombre",
       "watering": "Fréquent",
-      "quantity": 7,
-      "price": 35,
+      "quantity": "7",
+      "price": "35",
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -1244,70 +1244,15 @@
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "name": "Bignone Gr",
-      "scientificName": "Campsi",
-      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80",
-      "category": "Plante ornementale",
-      "exposition": "Plein ",
-      "watering": "Mo",
-      "quantity": "19",
-      "price": "16",
-      "id": "plt-117"
-    },
-    {
-      "name": "Youssef",
-      "scientificName": "youssef",
-      "image": "https://assets.goal.com/images/v3/getty-2241893179/crop/MM5DIOBUHA5DENZSG45G433XMU5DAORSGU2A====/GettyImages-2241893179.jpg",
-      "category": "jouer",
-      "exposition": "jour",
-      "watering": "jour",
-      "quantity": 5,
-      "price": 12,
-      "id": "3y6YUFlLEaY"
-    },
-    {
-      "name": "AA",
-      "scientificName": "youssefyoussef",
-      "image": "https://assets.goal.com/images/v3/getty-2241893179/crop/MM5DIOBUHA5DENZSG45G433XMU5DAORSGU2A====/GettyImages-2241893179.jpg",
-      "category": "12",
-      "exposition": "jour",
-      "watering": "jour",
-      "quantity": 5,
-      "price": 12,
-      "id": "It7rTEbxLqE"
-    },
-    {
-      "name": "Bignone Gr",
-      "scientificName": "Campsi",
-      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80",
-      "category": "Plante ornementale",
-      "exposition": "Plein ",
-      "watering": "Mo",
-      "quantity": 19,
-      "price": 16,
-      "id": "4uP1f0xjjPo"
-    },
-    {
-      "name": "Bignone Gr",
-      "scientificName": "Campsi",
-      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80",
-      "category": "Plante ornementale",
-      "exposition": "Plein ",
-      "watering": "Mo",
-      "quantity": 19,
-      "price": 20,
-      "id": "xffD9Q7fK3I"
-    },
-    {
-      "name": "Bignone Gr",
-      "scientificName": "Campsi",
-      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80",
-      "category": "Plante ornementale",
-      "exposition": "Plein ",
-      "watering": "Mo",
-      "quantity": 19,
-      "price": 23,
-      "id": "aLYkFRNkGNs"
+      "id": "plt-117",
+      "name": "BignoneAAAAA",
+      "scientificName": "CamAAAA",
+      "category": "Plante ornementaleAAAAA",
+      "exposition": "Pl",
+      "watering": "Moooooaaaaaa",
+      "quantity": "12",
+      "price": "22",
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

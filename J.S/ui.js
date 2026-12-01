@@ -14,8 +14,8 @@ function affichage(plants) {
         let imageElements = document.createElement("img")
         imageElements.src = plant.image
 
-        let idElelment = document.createElement("p")
-        idElelment.textContent = plant.id
+        // let idElelment = document.createElement("p")
+        // idElelment.textContent = plant.id
 
         let NameElelment = document.createElement("h4")
         NameElelment.textContent = plant.name
@@ -43,19 +43,45 @@ function affichage(plants) {
         SupprimerCard.textContent = "Supprimer"
         SupprimerCard.setAttribute("data-id", plant.id)
         SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
- 
-SupprimerCard.addEventListener("click",async(e)=>{
-    let id=e.currentTarget.dataset.id
-    try{
-        await stockApi.SupprimerPlant(id)
-        data =data.filter((plant)=>  plant.id !== id)
-         affichage(data)
-    }
-    catch(error){
-     console.error(error)
-    }
-      
-})
+
+
+        let ModifierCard = document.createElement("button")
+        ModifierCard.textContent = "Modifier"
+        ModifierCard.setAttribute("data-id", plant.id)
+        ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
+
+
+        ModifierCard.addEventListener("click", async (e) => {
+
+            butCree.classList.add("hiden")
+            butEnregesterModifi.classList.remove("hiden")
+            let { data } = await stockApi.GetCard(e.currentTarget.dataset.id)
+            butEnregesterModifi.setAttribute("data-id", data.id)
+            document.querySelector("#name").value = data.name
+            document.querySelector("#scientificName").value = data.scientificName
+            document.querySelector("#image").value = data.image
+            document.querySelector("#category").value = data.category
+            document.querySelector("#exposition").value = data.exposition
+            document.querySelector("#watering").value = data.watering
+            document.querySelector("#quantity").value = data.quantity
+            document.querySelector("#price").value = data.price
+
+            modalAjouter.show()
+
+        })
+
+        SupprimerCard.addEventListener("click", async (e) => {
+            let id = e.currentTarget.dataset.id
+            try {
+                await stockApi.SupprimerPlant(id)
+                data = data.filter((plant) => plant.id !== id)
+                affichage(data)
+            }
+            catch (error) {
+                console.error(error)
+            }
+
+        })
 
 
 
@@ -64,7 +90,7 @@ SupprimerCard.addEventListener("click",async(e)=>{
 
 
 
-        containar.append(imageElements, idElelment, NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, SupprimerCard)
+        containar.append(imageElements,NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, ModifierCard, SupprimerCard)
 
         affichagePlanete.append(containar)
     });
@@ -95,14 +121,14 @@ btnAjouter.addEventListener("click", () => {
 let form = document.querySelector("#formAjouter")
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if(!validation()){
+    if (!validation()) {
         return
     }
     let plant = createteCard()
     try {
         let data = await stockApi.AjouterPlant(plant)
 
-         affichage(data)
+        affichage(data)
 
         form.reset()
         modalAjouter.hide()
@@ -197,5 +223,43 @@ function validation() {
 
     return true;
 }
+let butCree = document.querySelector("#butCree")
+let butEnregesterModifi = document.querySelector("#butEnregesterModifi")
+
+butEnregesterModifi.addEventListener("click", async (e) => {
+
+    // console.log(e.currentTarget);
+
+    const plant = stockApi.object;
+
+    plant.name = document.querySelector("#name").value,
+        plant.scientificName = document.querySelector("#scientificName").value
+    plant.image = document.querySelector("#image").value
+    plant.category = document.querySelector("#category").value
+    plant.exposition = document.querySelector("#exposition").value
+    plant.watering = document.querySelector("#watering").value
+    plant.quantity = document.querySelector("#quantity").value
+    plant.price = document.querySelector("#price").value
+
+
+    let id = butEnregesterModifi.dataset.id
+    try {
+        await stockApi.ModifierData(id, plant)
+
+        const data = await stockApi.loadData();
+        affichage(data)
+
+        modalAjouter.hide()
+        butCree.classList.remove("hiden")
+        butEnregesterModifi.classList.add("hiden")
+
+    } catch (error) {
+        console.error(error)
+    }
+
+})
+
+
+
 
 
