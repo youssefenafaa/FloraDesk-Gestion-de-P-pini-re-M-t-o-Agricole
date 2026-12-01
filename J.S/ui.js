@@ -1,6 +1,6 @@
 import * as stockApi from './stockApi.js'
 
-let data = []
+
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
@@ -71,7 +71,7 @@ SupprimerCard.addEventListener("click",async(e)=>{
 }
 async function init() {
     try {
-        data = await stockApi.loadData()
+        let data = await stockApi.loadData()
         affichage(data)
     } catch (error) {
         console.error(error)
@@ -100,11 +100,9 @@ form.addEventListener("submit", async (e) => {
     }
     let plant = createteCard()
     try {
-        let newPlant = await stockApi.AjouterPlant(plant)
+        let data = await stockApi.AjouterPlant(plant)
 
-        data.push(newPlant)
-
-        affichage(data)
+         affichage(data)
 
         form.reset()
         modalAjouter.hide()

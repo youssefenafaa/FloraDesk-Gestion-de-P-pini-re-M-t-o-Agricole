@@ -16,9 +16,9 @@ export async function SupprimerPlant(id) {
 }
 
 export async function AjouterPlant(plant) {
-    const response = await axios.post(` ${API_URL}/plants`, plant);
+    const {data} = await axios.post(` ${API_URL}/plants`, plant);
 
-    return response.data;
+    return data;
 }
 export async function GetCard(id) {
     return await axios.get(`${API_URL}/plants/`+id)
