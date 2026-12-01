@@ -23,17 +23,6 @@
       "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-005",
-      "name": "Romarin Officinal",
-      "scientificName": "Salvia rosmarinus",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 53,
-      "price": 15.5,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-006",
       "name": "Thym Commun",
       "scientificName": "Thymus vulgaris",
@@ -1255,37 +1244,15 @@
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-117",
-      "name": "Bignone Grimpante",
-      "scientificName": "Campsis radicans",
+      "name": "Bignone Gr",
+      "scientificName": "Campsi",
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80",
       "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 19,
-      "price": 168,
-      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-118",
-      "name": "Agapanthe Bleue",
-      "scientificName": "Agapanthus africanus",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 54,
-      "price": 216,
-      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-120",
-      "name": "Souci des Jardins",
-      "scientificName": "Calendula officinalis",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 5,
-      "price": 109.5,
-      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+      "exposition": "Plein ",
+      "watering": "Mo",
+      "quantity": "19",
+      "price": "16",
+      "id": "plt-117"
     },
     {
       "name": "Youssef",

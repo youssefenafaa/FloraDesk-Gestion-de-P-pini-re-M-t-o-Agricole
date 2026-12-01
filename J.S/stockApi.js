@@ -28,7 +28,14 @@ export async function GetCard(id) {
 export async function ModifierData(id,card) {
     const option ={
         method:'PUT',
-        url:`${API_URL}/plants/`+id
+        url:`${API_URL}/plants/`+id,
+          data:card
     }
-    data:card
+    const { data } = await axios.request(option)
+        // console.log(data)
+    return data;
+
+  
 }
+
+

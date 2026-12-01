@@ -58,12 +58,12 @@ function affichage(plants) {
         ModifierCard.setAttribute("data-id", plant.id)
         ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
        
-        document.querySelectorAll(".ButModifier").forEach((but) => {
-         but.addEventListener("click",async (e) => {
-          console.log("butt")
-        butCree.classList.add("hiden")
+        
+        ModifierCard.addEventListener("click",async (e) => {
+         butCree.classList.add("hiden")
         butEnregesterModifi.classList.remove("hiden")
         let {data}=await stockApi.GetCard(e.currentTarget.dataset.id)
+        butEnregesterModifi.setAttribute("data-id",data.id)
         document.querySelector("#name").value=data.name
         document.querySelector("#scientificName").value=data.scientificName
         document.querySelector("#image").value=data.image
@@ -72,13 +72,13 @@ function affichage(plants) {
         document.querySelector("#watering").value=data.watering
         document.querySelector("#quantity").value=data.quantity
           document.querySelector("#price").value=data.price
-
+      
         modalAjouter.show()
 
     })
 
 
-})
+
   
 
         SupprimerCard.addEventListener("click", async (e) => {
@@ -117,6 +117,30 @@ async function init() {
 }
 init()
 
+
+document.querySelector("#formAjouter").addEventListener("submit",async(e)=>{
+    e.preventDefault();
+    // console.log(e.currentTarget);
+    let DataForm=new FormData(e.currentTarget)
+    let DataTrans=Object.fromEntries(DataForm)
+    console.log(DataForm);
+    
+    let id=butEnregesterModifi.dataset.id
+    try {
+        await stockApi.ModifierData(id,DataTrans)
+
+        const data=await stockApi.loadData();
+        affichage(data)
+        
+        modalAjouter.hide()
+         butCree.classList.remove("hiden")
+        butEnregesterModifi.classList.add("hiden")
+
+    } catch (error) {
+        console.error(error)
+    }
+    
+})
 
 
 
