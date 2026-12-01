@@ -25,3 +25,10 @@ export async function GetCard(id) {
     
 }
 
+export async function ModifierData(id,card) {
+    const option ={
+        method:'PUT',
+        url:`${API_URL}/plants/`+id
+    }
+    data:card
+}
