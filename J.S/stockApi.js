@@ -20,3 +20,8 @@ export async function AjouterPlant(plant) {
 
     return response.data;
 }
+export async function GetCard(id) {
+    return await axios.get(`${API_URL}/plants/`+id)
+    
+}
+

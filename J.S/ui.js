@@ -59,11 +59,22 @@ function affichage(plants) {
         ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
        
         document.querySelectorAll(".ButModifier").forEach((but) => {
-         but.addEventListener("click", () => {
+         but.addEventListener("click",async (e) => {
           console.log("butt")
         butCree.classList.add("hiden")
         butEnregesterModifi.classList.remove("hiden")
+        let {data}=await stockApi.GetCard(e.currentTarget.dataset.id)
+        document.querySelector("#name").value=data.name
+        document.querySelector("#scientificName").value=data.scientificName
+        document.querySelector("#image").value=data.image
+        document.querySelector("#category").value=data.category
+        document.querySelector("#exposition").value=data.exposition
+        document.querySelector("#watering").value=data.watering
+        document.querySelector("#quantity").value=data.quantity
+          document.querySelector("#price").value=data.price
+
         modalAjouter.show()
+
     })
 
 
