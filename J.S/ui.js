@@ -1,6 +1,6 @@
 import * as stockApi from './stockApi.js'
 
-let data = []
+
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
@@ -43,11 +43,19 @@ function affichage(plants) {
         SupprimerCard.textContent = "Supprimer"
         SupprimerCard.setAttribute("data-id", plant.id)
         SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
-
-        SupprimerCard.addEventListener("click", (e) => {
-            plants = plants.filter((plant) => e.currentTarget.dataset.id !== plant.id)
-            affichage(plants)
-        })
+ 
+SupprimerCard.addEventListener("click",async(e)=>{
+    let id=e.currentTarget.dataset.id
+    try{
+        await stockApi.SupprimerPlant(id)
+        data =data.filter((plant)=>  plant.id !== id)
+         affichage(data)
+    }
+    catch(error){
+     console.error(error)
+    }
+      
+})
 
 
 
@@ -63,7 +71,7 @@ function affichage(plants) {
 }
 async function init() {
     try {
-        data = await stockApi.loadData()
+        let data = await stockApi.loadData()
         affichage(data)
     } catch (error) {
         console.error(error)
@@ -92,11 +100,9 @@ form.addEventListener("submit", async (e) => {
     }
     let plant = createteCard()
     try {
-        let newPlant = await stockApi.AjouterPlant(plant)
+        let data = await stockApi.AjouterPlant(plant)
 
-        data.push(newPlant)
-
-        affichage(data)
+         affichage(data)
 
         form.reset()
         modalAjouter.hide()
