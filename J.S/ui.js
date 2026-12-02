@@ -1,7 +1,6 @@
 import * as stockApi from './stockApi.js'
-
+let originalData=[]
 let stcokData=[]
-let originData=[]
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
@@ -110,7 +109,7 @@ function affichage(plants) {
 async function init() {
     try {
         let data = await stockApi.loadData()
-        originData=[...data]
+        originalData=[...data]
         stcokData=[...data]
         affichage(stcokData)
     } catch (error) {
@@ -277,8 +276,14 @@ let inputRecherche=document.querySelector("#recherche")
 let inputFilter=document.querySelector("#selec-categorie")
 // console.log(inputFilter)
 function appliqueFilter(){
-    stockApi.filtarData(inputRecherche.value.trim(),inputFilter.value,affichage)
-
+let recherche=inputRecherche.value.trim().toLowerCase()
+let categorie=inputFilter.value
+stcokData=originalData.filter(plant=>{
+    let matchName=plant.name.toLowerCase().includes(recherche)
+    let matchCategory = categorie === "" || plant.category===categorie
+    return matchName && matchCategory
+})
+affichage(stcokData)
 }
 
 inputRecherche.addEventListener("input",appliqueFilter)

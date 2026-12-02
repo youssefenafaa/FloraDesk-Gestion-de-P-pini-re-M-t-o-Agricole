@@ -37,25 +37,25 @@ export async function modifierData(id,card) {
 
   
 }
-export async function filtarData(name,category,resolved){
-    const object={}
-    if(name){
+// export async function filtarData(name,category,resolved){
+//     const object={}
+//     if(name){
 
-    object["name:contains"]=name
-    }
-    if(category){
-     object.category=category
-    }
+//     object["name:contains"]=name
+//     }
+//     if(category){
+//      object.category=category
+//     }
     
-    try{
-        const response=await axios.get(`${API_URL}/plants`,{
-            params:object
-        })
-    resolved(response.data)
-    }
-   catch(error){
-    console.error(error)
-   }
-}
+//     try{
+//         const response=await axios.get(`${API_URL}/plants`,{
+//             params:object
+//         })
+//     resolved(response.data)
+//     }
+//    catch(error){
+//     console.error(error)
+//    }
+// }
 
 
