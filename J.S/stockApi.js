@@ -10,22 +10,22 @@ export async function loadData() {
 }
 // loadData()
 
-export async function SupprimerPlant(id) {
+export async function supprimerPlant(id) {
     const response = await axios.delete(`${API_URL}/plants/${id}` );
     return response.data;
 }
 
-export async function AjouterPlant(plant) {
+export async function ajouterPlant(plant) {
     const {data} = await axios.post(` ${API_URL}/plants`, plant);
 
     return data;
 }
-export async function GetCard(id) {
+export async function getCard(id) {
     return await axios.get(`${API_URL}/plants/`+id)
     
 }
 
-export async function ModifierData(id,card) {
+export async function modifierData(id,card) {
     const option ={
         method:'PUT',
         url:`${API_URL}/plants/`+id,
@@ -39,3 +39,6 @@ export async function ModifierData(id,card) {
 }
 
 
+// export function filterData(name,category,sort,order){
+
+// }

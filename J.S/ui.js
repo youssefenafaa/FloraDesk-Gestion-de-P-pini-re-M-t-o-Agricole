@@ -3,8 +3,10 @@ import * as stockApi from './stockApi.js'
 
 
 let affichagePlanete = document.querySelector(".affichage--planete")
-let butCree = document.querySelector("#butCree")
 
+    
+
+    ////fonction pour cree et afficher les cards ////////////////
 function affichage(plants) {
     document.querySelector(".affichage--planete").replaceChildren()
 
@@ -18,8 +20,8 @@ function affichage(plants) {
         // let idElelment = document.createElement("p")
         // idElelment.textContent = plant.id
 
-        let NameElelment = document.createElement("h4")
-        NameElelment.textContent = plant.name
+        let nameElelment = document.createElement("h4")
+        nameElelment.textContent = plant.name
 
         let scientificNameElelment = document.createElement("p")
         scientificNameElelment.textContent = plant.scientificName
@@ -40,23 +42,23 @@ function affichage(plants) {
         priceElelment.textContent = plant.price + "DH"
 
 
-        let SupprimerCard = document.createElement("button")
-        SupprimerCard.textContent = "Supprimer"
-        SupprimerCard.setAttribute("data-id", plant.id)
-        SupprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
+        let supprimerCard = document.createElement("button")
+        supprimerCard.textContent = "Supprimer"
+        supprimerCard.setAttribute("data-id", plant.id)
+        supprimerCard.classList.add("ButSupprimer", "btn", "btn-danger")
 
 
-        let ModifierCard = document.createElement("button")
-        ModifierCard.textContent = "Modifier"
-        ModifierCard.setAttribute("data-id", plant.id)
-        ModifierCard.classList.add("ButModifier", "btn", "btn-primary")
+        let modifierCard = document.createElement("button")
+        modifierCard.textContent = "Modifier"
+        modifierCard.setAttribute("data-id", plant.id)
+        modifierCard.classList.add("ButModifier", "btn", "btn-primary")
 
+        /////////eventts sur les cards Modifier///////////
+        modifierCard.addEventListener("click", async (e) => {
 
-        ModifierCard.addEventListener("click", async (e) => {
+            // let id = e.currentTarget.dataset.id
 
-            let id = e.currentTarget.dataset.id
-
-            let { data } = await stockApi.GetCard(e.currentTarget.dataset.id)
+            let { data } = await stockApi.getCard(e.currentTarget.dataset.id)
 
             document.querySelector("#plantId").value = data.id
             document.querySelector("#name").value = data.name
@@ -74,12 +76,15 @@ function affichage(plants) {
 
         })
 
-        SupprimerCard.addEventListener("click", async (e) => {
+
+
+  ///////////supprimer les cards////////////////////
+        supprimerCard.addEventListener("click", async (e) => {
             let id = e.currentTarget.dataset.id
             try {
-                await stockApi.SupprimerPlant(id)
+                await stockApi.supprimerPlant(id)
 
-             let data = await stockApi.loadData()
+                let data = await stockApi.loadData()
                 affichage(data)
             }
             catch (error) {
@@ -95,11 +100,13 @@ function affichage(plants) {
 
 
 
-        containar.append(imageElements, NameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, ModifierCard, SupprimerCard)
+        containar.append(imageElements, nameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, modifierCard, supprimerCard)
 
         affichagePlanete.append(containar)
     });
 }
+
+///////////recupirer data ///////////
 async function init() {
     try {
         let data = await stockApi.loadData()
@@ -118,6 +125,7 @@ let btnAjouter = document.querySelector("#but-Ajouter");
 
 let modalAjouter = new bootstrap.Modal(document.querySelector("#modalAjouter"));
 
+/////evenment Sur btn de form pour reteur a l etat initiale//////////////////
 btnAjouter.addEventListener("click", () => {
 
     form.reset();
@@ -130,7 +138,7 @@ btnAjouter.addEventListener("click", () => {
 
 });
 
-
+///////////event sur form pour ajouter ou Modifier/////////
 
 let form = document.querySelector("#formAjouter");
 
@@ -151,12 +159,12 @@ form.addEventListener("submit", async (e) => {
         if (id === "") {
 
             // Ajouter
-            await stockApi.AjouterPlant(plant);
+            await stockApi.ajouterPlant(plant);
 
         } else {
 
             // Modifier
-            await stockApi.ModifierData(id, plant);
+            await stockApi.modifierData(id, plant);
 
         }
 

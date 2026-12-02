@@ -62,8 +62,8 @@
         <section class="main_Planete">
             <section class="d-flex justify-content-around">
                 <h3><strong>Mon Inventaire</strong></h3>
-                <label for="header_recherche">
-                    <input type="search" id="header_recherche" class="form-control border-start-0 rounded-end-2"
+                <label for="main_recherche">
+                    <input type="search" id="main_recherche" class="form-control border-start-0 rounded-end-2"
                         placeholder="Rechercher une plante...">
                 </label>
 
@@ -78,13 +78,16 @@
                 </select>
 
 
-                <select name="" id="" class="form-select w-25">
-                    <option value="">Trie par : Nom A-Z</option>
-                    <option value=""></option>
-                    <option value=""></option>
-                    <option value=""></option>
-
+                <select id="tri" class="form-select w-25">
+                    <option value="">Trier par</option>
+                    <option value="nom-asc">Nom (A-Z)</option>
+                    <option value="nom-desc">Nom (Z-A)</option>
+                    <option value="prix-asc">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="stock-asc">Stock croissant</option>
+                    <option value="stock-desc">Stock décroissant</option>
                 </select>
+
                 <button class="btn btn-outline-primary " type="button" id="but-Ajouter">Ajouter</button>
 
             </section>
@@ -110,7 +113,7 @@
 
                         <form id="formAjouter">
 
-                             <input type="hidden" id="plantId">
+                            <input type="hidden" id="plantId">
 
                             <div class="mb-3">
                                 <label class="form-label">Nom</label>
@@ -154,15 +157,15 @@
                                 <input name="price" type="number" class="form-control" id="price" min="0" required>
                             </div>
 
-                           
 
-                               
 
-                                <button type="submit" class="btn btn-success w-100" id="butCree">
-                                    Ajouter la plante
-                                </button>
-                               
-                            </form>
+
+
+                            <button type="submit" class="btn btn-success w-100" id="butCree">
+                                Ajouter la plante
+                            </button>
+
+                        </form>
 
                     </div>
                 </div>
