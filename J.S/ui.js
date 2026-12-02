@@ -1,6 +1,7 @@
 import * as stockApi from './stockApi.js'
 
 let stcokData=[]
+let originData=[]
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
@@ -83,10 +84,8 @@ function affichage(plants) {
             let id = e.currentTarget.dataset.id
             try {
                 await stockApi.supprimerPlant(id)
-
                 let data = await stockApi.loadData()
-                stcokData.push(data)
-                affichage(stcokData)
+                affichage(data)
             }
             catch (error) {
                 console.error(error)
@@ -111,7 +110,9 @@ function affichage(plants) {
 async function init() {
     try {
         let data = await stockApi.loadData()
-        affichage(data)
+        originData=[...data]
+        stcokData=[...data]
+        affichage(stcokData)
     } catch (error) {
         console.error(error)
     }
@@ -301,7 +302,7 @@ const VALUE_OPTION_SORT={
 function afficherSelectSort(){
   
     divSelectSort.innerHTML=
-              `   <select name="" id="" class="form-select ">
+              `   <select name="" id="select-sort" class="form-select ">
                     <option value="">Trie par : Nom A-Z</option>
                     <option value="${VALUE_OPTION_SORT.nameCr}">Nom(A-Z)</option>
                     <option value="${VALUE_OPTION_SORT.nameDecr}">Nom(Z-A)</option>
@@ -314,3 +315,49 @@ function afficherSelectSort(){
 
 }
 afficherSelectSort()
+
+    const selectSort=document.querySelector("#select-sort")
+
+function sortPlants(){
+    const valueSelectSort=selectSort.value
+    if(valueSelectSort===""){
+        stcokData=[...originData]
+        affichage(stcokData)
+        return
+    }
+    switch (valueSelectSort) {
+        case VALUE_OPTION_SORT.nameCr:
+            stcokData.sort((a,b)=> a.name.localeCompare(b.name)) 
+            affichage(stcokData)  
+            break;
+
+            case VALUE_OPTION_SORT.nameDecr:
+            stcokData.sort((a,b)=> b.name.localeCompare(a.name))   
+             affichage(stcokData)
+            break;
+
+            case VALUE_OPTION_SORT.prixCro:
+            stcokData.sort((a,b)=> a.price-b.price)  
+             affichage(stcokData) 
+            break;
+           case VALUE_OPTION_SORT.prixDec:
+            stcokData.sort((a,b)=> b.price-a.price)   
+             affichage(stcokData)
+            break;
+
+            case VALUE_OPTION_SORT.stockCr:
+            stcokData.sort((a,b)=> a.quantity-b.quantity) 
+             affichage(stcokData)  
+            break;
+
+            
+            case VALUE_OPTION_SORT.stockDec:
+            stcokData.sort((a,b)=>b.quantity-a.quantity)   
+            affichage(stcokData)
+            break;
+    
+    }
+
+
+}
+selectSort.addEventListener("change",sortPlants)

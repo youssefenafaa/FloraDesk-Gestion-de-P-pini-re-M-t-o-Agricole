@@ -59,6 +59,3 @@ export async function filtarData(name,category,resolved){
 }
 
 
-// export function filterData(name,category,sort,order){
-
-// }
