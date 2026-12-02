@@ -270,7 +270,17 @@ function validation() {
 }
 
 
+//////////////////filtrage et recherche//////////////
+let inputRecherche=document.querySelector("#recherche")
+let inputFilter=document.querySelector("#selec-categorie")
+// console.log(inputFilter)
+function appliqueFilter(){
+    stockApi.filtarData(inputRecherche.value.trim(),inputFilter.value,affichage)
 
+}
+
+inputRecherche.addEventListener("input",appliqueFilter)
+inputFilter.addEventListener("change",appliqueFilter)
 
 
 
