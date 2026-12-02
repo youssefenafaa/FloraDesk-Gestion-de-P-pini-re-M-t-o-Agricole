@@ -1,6 +1,6 @@
 import * as stockApi from './stockApi.js'
 
-
+let stcokData=[]
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
@@ -85,7 +85,8 @@ function affichage(plants) {
                 await stockApi.supprimerPlant(id)
 
                 let data = await stockApi.loadData()
-                affichage(data)
+                stcokData.push(data)
+                affichage(stcokData)
             }
             catch (error) {
                 console.error(error)
@@ -283,5 +284,33 @@ inputRecherche.addEventListener("input",appliqueFilter)
 inputFilter.addEventListener("change",appliqueFilter)
 
 
+///////////////Sort////////////////
 
+let divSelectSort=document.querySelector("#divSelectSort")
 
+const VALUE_OPTION_SORT={
+    nameCr:"name-cr",
+    nameDecr:"name-decr",
+    prixCro:"prix-cr",
+    prixDec: "prix-decr",
+    stockCr:"stock-cr",
+    stockDec:"stock-decr"
+
+}
+
+function afficherSelectSort(){
+  
+    divSelectSort.innerHTML=
+              `   <select name="" id="" class="form-select ">
+                    <option value="">Trie par : Nom A-Z</option>
+                    <option value="${VALUE_OPTION_SORT.nameCr}">Nom(A-Z)</option>
+                    <option value="${VALUE_OPTION_SORT.nameDecr}">Nom(Z-A)</option>
+                    <option value="${VALUE_OPTION_SORT.prixCro}">Prix croissants</option>
+                    <option value="${VALUE_OPTION_SORT.prixDec}">Prix decroissant</option>
+                    <option value="${VALUE_OPTION_SORT.stockCr}">Stock croissants</option>
+                    <option value="${VALUE_OPTION_SORT.stockDec}">Stock decroissant</option>
+
+                </select>`
+
+}
+afficherSelectSort()
