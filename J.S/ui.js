@@ -326,7 +326,7 @@ afficherSelectSort()
 function sortPlants(){
     const valueSelectSort=selectSort.value
     if(valueSelectSort===""){
-        stcokData=[...originData]
+        stcokData=[...originalData]
         affichage(stcokData)
         return
     }
