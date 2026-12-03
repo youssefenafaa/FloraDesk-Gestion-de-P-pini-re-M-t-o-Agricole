@@ -34,3 +34,59 @@
 .hiden{
     display: none;
 }
+
+
+
+
+.main_Meteo {
+background-color: #e8f3e9;
+padding: 20px;
+margin: 20px;
+border-radius: 10px;
+}
+
+.main_Meteo h4 {
+color: #28613b;
+}
+
+.main_Meteo select {
+padding: 8px;
+border-radius: 5px;
+border: 1px solid #ccc;
+}
+
+.main_Meteo button {
+margin: 10px 0 ;
+}
+
+.affichage--temperature,
+.affichage--vent,
+.affichage--precipilitations,
+.affichage--risquePluis {
+display: inline-block;
+background-color: white;
+padding: 15px;
+margin: 8px;
+width: 160px;
+border-radius: 10px;
+text-align: center;
+}
+
+.main_Meteo h6 {
+font-size: 22px;
+color: #28613b;
+}
+
+@media (max-width: 600px) {
+.main_Meteo {
+ margin: 10px;
+}
+
+.affichage--temperature,
+.affichage--vent,
+.affichage--precipilitations,
+.affichage--risquePluis { width: 100%;
+    margin: 5px 0;
+}
+
+}
