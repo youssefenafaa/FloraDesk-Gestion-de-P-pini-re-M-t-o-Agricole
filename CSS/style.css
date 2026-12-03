@@ -1,3 +1,46 @@
+.header_logo img{
+    width: 100%;
+    height: auto;
+}
+.main_TableauBord {
+    background-color: #f5f9f4;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.main_TableauBord h2 {
+    color: #28613b;
+}
+
+.card_1,
+.card_2,
+.card_3 {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 150px;
+    border: 1px solid #e0eadf;
+}
+
+.card_1 h4,
+.card_2 h4,
+.card_3 h4 {
+    color: #28613b;
+    font-weight: bold;
+}
+
+.card_1 p,
+.card_2 p,
+.card_3 p {
+    margin-bottom: 0;
+    color: #777;
+}
+#titre_Inventure{
+      color: #28613b;
+}
 .affichage--planete {
     list-style: none;
     padding: 0;
@@ -90,3 +133,47 @@ color: #28613b;
 }
 
 }
+
+
+
+
+/* Responsive Tableau de bord */
+@media (max-width: 768px) {
+    .main_TableauBord {
+        flex-wrap: wrap;
+        justify-content: center !important;
+        gap: 15px;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .main_TableauBord > div {
+        width: 45%;
+    }
+
+    .main_TableauBord h2 {
+        font-size: 22px;
+    }
+}
+
+/* Responsive Mon Inventaire */
+@media (max-width: 768px) {
+    .main_Planete > section:first-child {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .main_Planete input,
+    .main_Planete select,
+    .main_Planete #divSelectSort,
+    .main_Planete button {
+        width: 100% !important;
+    }
+
+    .main_Planete h3 {
+        text-align: center;
+    }
+}
+
