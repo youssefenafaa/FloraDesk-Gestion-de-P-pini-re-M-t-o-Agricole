@@ -308,8 +308,7 @@ function appliqueFilter() {
         let matchCategory = categorie === "" || plant.category === categorie
         return matchName && matchCategory
     })
-    affichage(stcokData)
-    afficherTableauBord(stcokData)
+    sortPlants()
 }
 
 inputRecherche.addEventListener("input", appliqueFilter)
@@ -351,12 +350,7 @@ const selectSort = document.querySelector("#select-sort")
 
 function sortPlants() {
     const valueSelectSort = selectSort.value
-    if (valueSelectSort === "") {
-        stcokData = [...originalData]
-        affichage(stcokData)
-        afficherTableauBord(stcokData)
-        return
-    }
+    
     switch (valueSelectSort) {
         case VALUE_OPTION_SORT.nameCr:
             stcokData.sort((a, b) => a.name.localeCompare(b.name))
@@ -372,29 +366,23 @@ function sortPlants() {
 
         case VALUE_OPTION_SORT.prixCro:
             stcokData.sort((a, b) => a.price - b.price)
-            affichage(stcokData)
             break;
+
         case VALUE_OPTION_SORT.prixDec:
             stcokData.sort((a, b) => b.price - a.price)
-            affichage(stcokData)
-            afficherTableauBord(stcokData)
             break;
 
         case VALUE_OPTION_SORT.stockCr:
             stcokData.sort((a, b) => a.quantity - b.quantity)
-            affichage(stcokData)
-            afficherTableauBord(stcokData)
             break;
-
 
         case VALUE_OPTION_SORT.stockDec:
             stcokData.sort((a, b) => b.quantity - a.quantity)
-            affichage(stcokData)
-            afficherTableauBord(stcokData)
-            break;
+           break;
 
     }
-
+        affichage(stcokData)
+            afficherTableauBord(originalData)
 
 }
 selectSort.addEventListener("change", sortPlants)
