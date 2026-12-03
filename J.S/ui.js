@@ -1,4 +1,5 @@
 import * as stockApi from './stockApi.js'
+import * as city  from './city.js'
 let originalData=[]
 let stcokData=[]
 
@@ -275,6 +276,7 @@ function validation() {
 let inputRecherche=document.querySelector("#recherche")
 let inputFilter=document.querySelector("#selec-categorie")
 // console.log(inputFilter)
+
 function appliqueFilter(){
 let recherche=inputRecherche.value.trim().toLowerCase()
 let categorie=inputFilter.value
@@ -366,3 +368,14 @@ function sortPlants(){
 
 }
 selectSort.addEventListener("change",sortPlants)
+
+
+let datalist=document.querySelector("#dataCities")
+function afficherCity(){
+ city.cities.forEach(citi=>{
+    datalist.innerHTML+=`<option value="${citi.city}" data-id="${citi.id}">`
+
+ })
+
+}
+afficherCity()
