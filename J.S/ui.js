@@ -6,6 +6,25 @@ let stcokData = []
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
+///fonction afichage tableau de bord
+function afficherTableauBord(plants) {
+
+    let totalReferences = plants.length;
+    let totalStock = 0;
+    let valeurStock = 0;
+
+    plants.forEach(plant => {
+        totalStock += Number(plant.quantity);
+        valeurStock += Number(plant.quantity) * Number(plant.price);
+    });
+
+    document.querySelector(".card_1 h4 strong").textContent = totalReferences;
+
+    document.querySelector(".card_2 h4 strong").textContent = totalStock;
+
+    document.querySelector(".card_3 h4 strong").textContent = valeurStock + " DH";
+
+}
 
 
 ////fonction pour cree et afficher les cards ////////////////
@@ -87,6 +106,7 @@ function affichage(plants) {
                 await stockApi.supprimerPlant(id)
                 let data = await stockApi.loadData()
                 affichage(data)
+                afficherTableauBord(data)
             }
             catch (error) {
                 console.error(error)
@@ -114,6 +134,7 @@ async function init() {
         originalData = [...data]
         stcokData = [...data]
         affichage(stcokData)
+        afficherTableauBord(stcokData)
     } catch (error) {
         console.error(error)
     }
@@ -172,9 +193,10 @@ form.addEventListener("submit", async (e) => {
         }
 
 
-        let data = await stockApi.loadData();
+        let data = await stockApi.loadData()
 
-        affichage(data);
+        affichage(data)
+        afficherTableauBord(data)
 
         form.reset();
 
@@ -287,6 +309,7 @@ function appliqueFilter() {
         return matchName && matchCategory
     })
     affichage(stcokData)
+    afficherTableauBord(stcokData)
 }
 
 inputRecherche.addEventListener("input", appliqueFilter)
@@ -331,17 +354,20 @@ function sortPlants() {
     if (valueSelectSort === "") {
         stcokData = [...originalData]
         affichage(stcokData)
+        afficherTableauBord(stcokData)
         return
     }
     switch (valueSelectSort) {
         case VALUE_OPTION_SORT.nameCr:
             stcokData.sort((a, b) => a.name.localeCompare(b.name))
             affichage(stcokData)
+            afficherTableauBord(stcokData)
             break;
 
         case VALUE_OPTION_SORT.nameDecr:
             stcokData.sort((a, b) => b.name.localeCompare(a.name))
             affichage(stcokData)
+            afficherTableauBord(stcokData)
             break;
 
         case VALUE_OPTION_SORT.prixCro:
@@ -351,17 +377,20 @@ function sortPlants() {
         case VALUE_OPTION_SORT.prixDec:
             stcokData.sort((a, b) => b.price - a.price)
             affichage(stcokData)
+            afficherTableauBord(stcokData)
             break;
 
         case VALUE_OPTION_SORT.stockCr:
             stcokData.sort((a, b) => a.quantity - b.quantity)
             affichage(stcokData)
+            afficherTableauBord(stcokData)
             break;
 
 
         case VALUE_OPTION_SORT.stockDec:
             stcokData.sort((a, b) => b.quantity - a.quantity)
             affichage(stcokData)
+            afficherTableauBord(stcokData)
             break;
 
     }

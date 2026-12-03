@@ -23,17 +23,6 @@
       "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-006",
-      "name": "Thym Commun",
-      "scientificName": "Thymus vulgaris",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 49,
-      "price": 35,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-007",
       "name": "Thym Citron",
       "scientificName": "Thymus citriodorus",
