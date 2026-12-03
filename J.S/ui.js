@@ -89,7 +89,6 @@ function affichage(plants) {
             catch (error) {
                 console.error(error)
             }
-
         })
 
 
