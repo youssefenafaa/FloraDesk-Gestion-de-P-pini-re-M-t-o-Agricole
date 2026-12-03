@@ -105,8 +105,8 @@ function affichage(plants) {
             try {
                 await stockApi.supprimerPlant(id)
                 let data = await stockApi.loadData()
-                affichage(data)
-                afficherTableauBord(data)
+               originalData=[...data]
+               appliqueFilter()
             }
             catch (error) {
                 console.error(error)
@@ -195,8 +195,8 @@ form.addEventListener("submit", async (e) => {
 
         let data = await stockApi.loadData()
 
-        affichage(data)
-        afficherTableauBord(data)
+       originalData=[...data]
+       appliqueFilter()
 
         form.reset();
 
