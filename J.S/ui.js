@@ -373,7 +373,7 @@ selectSort.addEventListener("change", sortPlants)
 
 let dataCities = document.querySelector("#dataCities");
 
-// Afficher les villes dans select
+// Afficher les villes dans select //
 function afficherCity() {
 
     city.cities.forEach((ville) => {
@@ -390,7 +390,7 @@ function afficherCity() {
 afficherCity();
 
 
-// Bouton ajouter ville
+// Bouton ajouter ville //
 let butAjouterCity = document.querySelector("#but-Ajouter-city");
 
 butAjouterCity.addEventListener("click", async () => {
@@ -398,7 +398,7 @@ butAjouterCity.addEventListener("click", async () => {
 
     let valueInputCityList = dataCities.value;
 
-    // Chercher l'objet de cette ville
+    // Chercher l'objet de cette ville //
     const villeSelect = city.cities.find((ville) => {
         return ville.city === valueInputCityList;
     });
@@ -410,14 +410,14 @@ butAjouterCity.addEventListener("click", async () => {
 
     try {
 
-        //  Récupérer latitude et longitude
+        //  Récupérer latitude et longitude ///
         const latitudeValue = villeSelect.lat;
         const longitudeValue = villeSelect.long;
 
-        //  Appeler API météo
+        //  Appeler API météo //
         const data = await meteo.getWeather(latitudeValue, longitudeValue);
 
-        // Afficher les résultats
+        // Afficher les résultats//
         afficherMeteo(data, villeSelect);
 
     } catch (error) {
@@ -430,7 +430,7 @@ butAjouterCity.addEventListener("click", async () => {
 });
 
 
-// Fonction affichage météo
+// Fonction affichage météo ///
 function afficherMeteo(data, ville) {
 
     document.querySelector(".main_Meteo h6").textContent = ville.city;
@@ -447,3 +447,20 @@ function afficherMeteo(data, ville) {
         document.querySelector(".affichage--risquePluis h6").textContent =  "Pas de précipitations actuellement"
     }
 }
+
+
+///but Reset//
+let btnResetMeteo = document.querySelector("#but-reset-meteo");
+
+btnResetMeteo.addEventListener("click", () => {
+
+    dataCities.value = "";
+
+    document.querySelector(".main_Meteo h6").textContent = "";
+
+    document.querySelector(".affichage--temperature h6").textContent = "";
+    document.querySelector(".affichage--vent h6").textContent = "";
+    document.querySelector(".affichage--precipilitations h6").textContent = "";
+    document.querySelector(".affichage--risquePluis h6").textContent = "";
+
+});
