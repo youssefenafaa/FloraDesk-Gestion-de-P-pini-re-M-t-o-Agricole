@@ -1,13 +1,14 @@
 import * as stockApi from './stockApi.js'
-import * as city  from './city.js'
-let originalData=[]
-let stcokData=[]
+import * as city from './city.js'
+import * as meteo from './meteoApi.js'
+let originalData = []
+let stcokData = []
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
-    
 
-    ////fonction pour cree et afficher les cards ////////////////
+
+////fonction pour cree et afficher les cards ////////////////
 function affichage(plants) {
     document.querySelector(".affichage--planete").replaceChildren()
 
@@ -79,7 +80,7 @@ function affichage(plants) {
 
 
 
-  ///////////supprimer les cards////////////////////
+        ///////////supprimer les cards////////////////////
         supprimerCard.addEventListener("click", async (e) => {
             let id = e.currentTarget.dataset.id
             try {
@@ -110,8 +111,8 @@ function affichage(plants) {
 async function init() {
     try {
         let data = await stockApi.loadData()
-        originalData=[...data]
-        stcokData=[...data]
+        originalData = [...data]
+        stcokData = [...data]
         affichage(stcokData)
     } catch (error) {
         console.error(error)
@@ -273,43 +274,43 @@ function validation() {
 
 
 //////////////////filtrage et recherche//////////////
-let inputRecherche=document.querySelector("#recherche")
-let inputFilter=document.querySelector("#selec-categorie")
+let inputRecherche = document.querySelector("#recherche")
+let inputFilter = document.querySelector("#selec-categorie")
 // console.log(inputFilter)
 
-function appliqueFilter(){
-let recherche=inputRecherche.value.trim().toLowerCase()
-let categorie=inputFilter.value
-stcokData=originalData.filter(plant=>{
-    let matchName=plant.name.toLowerCase().includes(recherche)
-    let matchCategory = categorie === "" || plant.category===categorie
-    return matchName && matchCategory
-})
-affichage(stcokData)
+function appliqueFilter() {
+    let recherche = inputRecherche.value.trim().toLowerCase()
+    let categorie = inputFilter.value
+    stcokData = originalData.filter(plant => {
+        let matchName = plant.name.toLowerCase().includes(recherche)
+        let matchCategory = categorie === "" || plant.category === categorie
+        return matchName && matchCategory
+    })
+    affichage(stcokData)
 }
 
-inputRecherche.addEventListener("input",appliqueFilter)
-inputFilter.addEventListener("change",appliqueFilter)
+inputRecherche.addEventListener("input", appliqueFilter)
+inputFilter.addEventListener("change", appliqueFilter)
 
 
 ///////////////Sort////////////////
 
-let divSelectSort=document.querySelector("#divSelectSort")
+let divSelectSort = document.querySelector("#divSelectSort")
 
-const VALUE_OPTION_SORT={
-    nameCr:"name-cr",
-    nameDecr:"name-decr",
-    prixCro:"prix-cr",
+const VALUE_OPTION_SORT = {
+    nameCr: "name-cr",
+    nameDecr: "name-decr",
+    prixCro: "prix-cr",
     prixDec: "prix-decr",
-    stockCr:"stock-cr",
-    stockDec:"stock-decr"
+    stockCr: "stock-cr",
+    stockDec: "stock-decr"
 
 }
 
-function afficherSelectSort(){
-  
-    divSelectSort.innerHTML=
-              `   <select name="" id="select-sort" class="form-select ">
+function afficherSelectSort() {
+
+    divSelectSort.innerHTML =
+        `   <select name="" id="select-sort" class="form-select ">
                     <option value="">Trie par : Nom A-Z</option>
                     <option value="${VALUE_OPTION_SORT.nameCr}">Nom(A-Z)</option>
                     <option value="${VALUE_OPTION_SORT.nameDecr}">Nom(Z-A)</option>
@@ -323,59 +324,126 @@ function afficherSelectSort(){
 }
 afficherSelectSort()
 
-    const selectSort=document.querySelector("#select-sort")
+const selectSort = document.querySelector("#select-sort")
 
-function sortPlants(){
-    const valueSelectSort=selectSort.value
-    if(valueSelectSort===""){
-        stcokData=[...originalData]
+function sortPlants() {
+    const valueSelectSort = selectSort.value
+    if (valueSelectSort === "") {
+        stcokData = [...originalData]
         affichage(stcokData)
         return
     }
     switch (valueSelectSort) {
         case VALUE_OPTION_SORT.nameCr:
-            stcokData.sort((a,b)=> a.name.localeCompare(b.name)) 
-            affichage(stcokData)  
-            break;
-
-            case VALUE_OPTION_SORT.nameDecr:
-            stcokData.sort((a,b)=> b.name.localeCompare(a.name))   
-             affichage(stcokData)
-            break;
-
-            case VALUE_OPTION_SORT.prixCro:
-            stcokData.sort((a,b)=> a.price-b.price)  
-             affichage(stcokData) 
-            break;
-           case VALUE_OPTION_SORT.prixDec:
-            stcokData.sort((a,b)=> b.price-a.price)   
-             affichage(stcokData)
-            break;
-
-            case VALUE_OPTION_SORT.stockCr:
-            stcokData.sort((a,b)=> a.quantity-b.quantity) 
-             affichage(stcokData)  
-            break;
-
-            
-            case VALUE_OPTION_SORT.stockDec:
-            stcokData.sort((a,b)=>b.quantity-a.quantity)   
+            stcokData.sort((a, b) => a.name.localeCompare(b.name))
             affichage(stcokData)
             break;
-    
+
+        case VALUE_OPTION_SORT.nameDecr:
+            stcokData.sort((a, b) => b.name.localeCompare(a.name))
+            affichage(stcokData)
+            break;
+
+        case VALUE_OPTION_SORT.prixCro:
+            stcokData.sort((a, b) => a.price - b.price)
+            affichage(stcokData)
+            break;
+        case VALUE_OPTION_SORT.prixDec:
+            stcokData.sort((a, b) => b.price - a.price)
+            affichage(stcokData)
+            break;
+
+        case VALUE_OPTION_SORT.stockCr:
+            stcokData.sort((a, b) => a.quantity - b.quantity)
+            affichage(stcokData)
+            break;
+
+
+        case VALUE_OPTION_SORT.stockDec:
+            stcokData.sort((a, b) => b.quantity - a.quantity)
+            affichage(stcokData)
+            break;
+
     }
 
 
 }
-selectSort.addEventListener("change",sortPlants)
+selectSort.addEventListener("change", sortPlants)
 
 
-let datalist=document.querySelector("#dataCities")
-function afficherCity(){
- city.cities.forEach(citi=>{
-    datalist.innerHTML+=`<option value="${citi.city}" data-id="${citi.id}">`
+let dataCities = document.querySelector("#dataCities");
 
- })
+// Afficher les villes dans select
+function afficherCity() {
 
+    city.cities.forEach((ville) => {
+
+        const option = document.createElement("option");
+
+        option.value = ville.city;
+        option.textContent = ville.city;
+
+        dataCities.appendChild(option);
+    });
 }
-afficherCity()
+
+afficherCity();
+
+
+// Bouton ajouter ville
+let butAjouterCity = document.querySelector("#but-Ajouter-city");
+
+butAjouterCity.addEventListener("click", async () => {
+
+
+    let valueInputCityList = dataCities.value;
+
+    // Chercher l'objet de cette ville
+    const villeSelect = city.cities.find((ville) => {
+        return ville.city === valueInputCityList;
+    });
+
+    if (!villeSelect) {
+        alert("Ville introuvable");
+        return;
+    }
+
+    try {
+
+        //  Récupérer latitude et longitude
+        const latitudeValue = villeSelect.lat;
+        const longitudeValue = villeSelect.long;
+
+        //  Appeler API météo
+        const data = await meteo.getWeather(latitudeValue, longitudeValue);
+
+        // Afficher les résultats
+        afficherMeteo(data, villeSelect);
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Erreur lors du chargement de la météo");
+
+    }
+
+});
+
+
+// Fonction affichage météo
+function afficherMeteo(data, ville) {
+
+    document.querySelector(".main_Meteo h6").textContent = ville.city;
+
+    document.querySelector(".affichage--temperature h6").textContent =  data.current.temperature_2m + " °C"
+
+    document.querySelector(".affichage--vent h6").textContent =  data.current.wind_speed_10m + " km/h"
+
+    document.querySelector(".affichage--precipilitations h6").textContent = data.current.precipitation + " mm"
+
+    if (data.current.precipitation > 0) {
+        document.querySelector(".affichage--risquePluis h6").textContent =  "Précipitations en cours"
+    } else {
+        document.querySelector(".affichage--risquePluis h6").textContent =  "Pas de précipitations actuellement"
+    }
+}

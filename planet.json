@@ -1,15 +1,15 @@
 {
   "plants": [
     {
-      "id": "plt-002",
       "name": "Menthe Poivrée",
       "scientificName": "Mentha piperita",
+      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80",
       "category": "Aromatique",
       "exposition": "Mi-ombre",
       "watering": "Fréquent",
-      "quantity": "7",
-      "price": "35",
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
+      "quantity": 9,
+      "price": 35,
+      "id": "plt-002"
     },
     {
       "id": "plt-004",

@@ -56,30 +56,37 @@
 
         </section>
         <section class="main_Meteo">
-            <h4>Meteo de la pepiniere</h4>
+            <h4><strong>Meteo de la pepiniere</strong> </h4>
             <div>
                 <label for="cityList" class="form-label">Choose a city</label>
-                <input class="form-control w-25" list="dataCities" id="cityList" placeholder="Type to search...">
-                <datalist id="dataCities">
-                    
+                <!-- <input class="form-control w-25"  id="cityList" placeholder="Type to search..."> -->
+                <select id="dataCities">
                    
-                </datalist>
+                </select>
 
             </div>
-            <button>Afficher</button>
+            <button type="button" id="but-Ajouter-city" class="btn btn-outline-primary">Ajouter </button>
             <p>Choisissez une ville proposee ou saisissez-en une autre</p>
 
             <h6></h6>
             <p></p>
-            <div>
+            <div class="affichage--temperature">
                 <p>temperature</p>
+                <h6></h6>
+                
             </div>
-            <div>vient</div>
-            <div>
+
+            <div class="affichage--vent">
+              <p>vent </p>  
+              <h6></h6>
+            </div>
+            <div class="affichage--precipilitations">
                 <p>precipilitations</p>
+                <h6></h6>
             </div>
-            <div>
+            <div class="affichage--risquePluis">
                 <p>risque de pluis</p>
+                <h6></h6>
             </div>
             <h4>conseil d'entretien:Condition favorables:arrosage habituel, de preference le matin</h4>
         </section>
