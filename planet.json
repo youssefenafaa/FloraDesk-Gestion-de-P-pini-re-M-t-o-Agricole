@@ -1231,6 +1231,17 @@
       "quantity": 12,
       "price": 13,
       "id": "Nw5KDkAv7uo"
+    },
+    {
+      "name": "Menthe Poivrée",
+      "scientificName": "Mentha piperita",
+      "image": "",
+      "category": "aaaaa",
+      "exposition": "aaaa",
+      "watering": "aaaa",
+      "quantity": 2,
+      "price": 1,
+      "id": "LvH3PVMua3A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

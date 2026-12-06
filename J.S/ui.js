@@ -318,7 +318,7 @@ let regexPrice = /^\d+(\.\d+)?$/;;
         return false;
     }
 
-    if (!regexImage.test(image)) {
+    if (image !== "" && !regexImage.test(image)) {
         alert("Image URL invalide");
         return false;
     }
