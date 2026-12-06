@@ -65,6 +65,13 @@ function affichage(plants) {
         let quantityElelment = document.createElement("p")
         quantityElelment.textContent = "quantity -> " + plant.quantity
 
+        let stockCritique = document.createElement("span")
+
+        if (plant.quantity <= 5) {
+            stockCritique.textContent = "Stock critique"
+            stockCritique.classList.add("badge", "bg-danger")
+        }
+
         let priceElelment = document.createElement("p")
         priceElelment.textContent = plant.price + "DH"
 
@@ -106,40 +113,40 @@ function affichage(plants) {
 
 
         ///////////supprimer les cards////////////////////
-supprimerCard.addEventListener("click", async (e) => {
+        supprimerCard.addEventListener("click", async (e) => {
 
-    let id = e.currentTarget.dataset.id;
+            let id = e.currentTarget.dataset.id;
 
-    let confirmation = confirm("Êtes-vous sûr de vouloir supprimer cette plante ?");
+            let confirmation = confirm("Êtes-vous sûr de vouloir supprimer cette plante ?");
 
-    if (confirmation) {
+            if (confirmation) {
 
-        try {
-            await stockApi.supprimerPlant(id);
+                try {
+                    await stockApi.supprimerPlant(id);
 
-            let data = await stockApi.loadData();
+                    let data = await stockApi.loadData();
 
-            originalData = [...data];
+                    originalData = [...data];
 
-            appliqueFilter();
+                    appliqueFilter();
 
-        }
-        catch (error) {
-            console.error(error);
-        }
+                }
+                catch (error) {
+                    console.error(error);
+                }
 
-    }
+            }
 
-});
-
-
+        });
 
 
 
 
 
 
-        containar.append(imageElements, nameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, priceElelment, modifierCard, supprimerCard)
+
+
+        containar.append(imageElements, nameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment,stockCritique, priceElelment, modifierCard, supprimerCard)
 
         affichagePlanete.append(containar)
     });
@@ -226,8 +233,8 @@ form.addEventListener("submit", async (e) => {
 
         let data = await stockApi.loadData()
 
-       originalData=[...data]
-       appliqueFilter()
+        originalData = [...data]
+        appliqueFilter()
 
         form.reset();
 
@@ -381,7 +388,7 @@ const selectSort = document.querySelector("#select-sort")
 
 function sortPlants() {
     const valueSelectSort = selectSort.value
-    
+
     switch (valueSelectSort) {
         case VALUE_OPTION_SORT.nameCr:
             stcokData.sort((a, b) => a.name.localeCompare(b.name))
@@ -409,11 +416,11 @@ function sortPlants() {
 
         case VALUE_OPTION_SORT.stockDec:
             stcokData.sort((a, b) => b.quantity - a.quantity)
-           break;
+            break;
 
     }
-        affichage(stcokData)
-            afficherTableauBord(originalData)
+    affichage(stcokData)
+    afficherTableauBord(originalData)
 
 }
 selectSort.addEventListener("change", sortPlants)
@@ -471,9 +478,9 @@ butAjouterCity.addEventListener("click", async () => {
         erreurMeteo.classList.add("d-none");
 
     } catch (error) {
-    console.error(error);
-    erreurMeteo.classList.remove("d-none");
-}
+        console.error(error);
+        erreurMeteo.classList.remove("d-none");
+    }
 
 });
 
@@ -486,16 +493,16 @@ function afficherMeteo(data, ville) {
 
     document.querySelector(".main_Meteo h6").textContent = ville.city;
 
-    document.querySelector(".affichage--temperature h6").textContent =  data.current.temperature_2m + " °C"
+    document.querySelector(".affichage--temperature h6").textContent = data.current.temperature_2m + " °C"
 
-    document.querySelector(".affichage--vent h6").textContent =  data.current.wind_speed_10m + " km/h"
+    document.querySelector(".affichage--vent h6").textContent = data.current.wind_speed_10m + " km/h"
 
     document.querySelector(".affichage--precipilitations h6").textContent = data.current.precipitation + " mm"
 
     if (data.current.precipitation > 0) {
-        document.querySelector(".affichage--risquePluis h6").textContent =  "Précipitations en cours"
+        document.querySelector(".affichage--risquePluis h6").textContent = "Précipitations en cours"
     } else {
-        document.querySelector(".affichage--risquePluis h6").textContent =  "Pas de précipitations actuellement"
+        document.querySelector(".affichage--risquePluis h6").textContent = "Pas de précipitations actuellement"
     }
 }
 
