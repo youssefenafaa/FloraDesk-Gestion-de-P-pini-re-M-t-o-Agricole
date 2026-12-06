@@ -104,6 +104,11 @@ function affichage(plants) {
             document.querySelector("#quantity").value = data.quantity
             document.querySelector("#price").value = data.price
 
+            document.querySelector("#name").disabled = true
+            document.querySelector("#scientificName").disabled = true
+            document.querySelector("#image").disabled = true
+            document.querySelector("#category").disabled = true
+
             document.querySelector("#butCree").textContent = "Modifer la plante"
 
             modalAjouter.show()
@@ -146,7 +151,7 @@ function affichage(plants) {
 
 
 
-        containar.append(imageElements, nameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment,stockCritique, priceElelment, modifierCard, supprimerCard)
+        containar.append(imageElements, nameElelment, scientificNameElelment, categoryElelment, expositionElelment, wateringElelment, quantityElelment, stockCritique, priceElelment, modifierCard, supprimerCard)
 
         affichagePlanete.append(containar)
     });
@@ -195,6 +200,10 @@ btnAjouter.addEventListener("click", () => {
     document.querySelector("#plantId").value = "";
 
     document.querySelector("#butCree").textContent = "Ajouter la plante";
+    document.querySelector("#name").disabled = false
+document.querySelector("#scientificName").disabled = false
+document.querySelector("#image").disabled = false
+document.querySelector("#category").disabled = false
 
     modalAjouter.show();
 
