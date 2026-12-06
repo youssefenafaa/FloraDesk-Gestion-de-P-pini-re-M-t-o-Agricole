@@ -100,19 +100,31 @@ function affichage(plants) {
 
 
         ///////////supprimer les cards////////////////////
-        supprimerCard.addEventListener("click", async (e) => {
-            let id = e.currentTarget.dataset.id
-            try {
-                await stockApi.supprimerPlant(id)
-                let data = await stockApi.loadData()
-               originalData=[...data]
-               appliqueFilter()
-            }
-            catch (error) {
-                console.error(error)
-            }
+supprimerCard.addEventListener("click", async (e) => {
 
-        })
+    let id = e.currentTarget.dataset.id;
+
+    let confirmation = confirm("Êtes-vous sûr de vouloir supprimer cette plante ?");
+
+    if (confirmation) {
+
+        try {
+            await stockApi.supprimerPlant(id);
+
+            let data = await stockApi.loadData();
+
+            originalData = [...data];
+
+            appliqueFilter();
+
+        }
+        catch (error) {
+            console.error(error);
+        }
+
+    }
+
+});
 
 
 
