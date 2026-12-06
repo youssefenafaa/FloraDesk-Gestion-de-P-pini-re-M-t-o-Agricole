@@ -6,6 +6,9 @@ let stcokData = []
 
 let affichagePlanete = document.querySelector(".affichage--planete")
 
+let errorContainer = document.querySelector("#error-container");
+let btnRetry = document.querySelector("#btn-retry");
+
 ///fonction afichage tableau de bord
 function afficherTableauBord(plants) {
 
@@ -142,17 +145,30 @@ supprimerCard.addEventListener("click", async (e) => {
 ///////////recupirer data ///////////
 async function init() {
     try {
-        let data = await stockApi.loadData()
-        originalData = [...data]
-        stcokData = [...data]
-        affichage(stcokData)
-        afficherTableauBord(stcokData)
+
+        let data = await stockApi.loadData();
+
+        originalData = [...data];
+        stcokData = [...data];
+
+        errorContainer.classList.add("d-none");
+
+        affichage(stcokData);
+        afficherTableauBord(stcokData);
+
     } catch (error) {
-        console.error(error)
+
+        console.error(error);
+
+        errorContainer.classList.remove("d-none");
+
     }
 }
-init()
+init();
 
+btnRetry.addEventListener("click", () => {
+    init();
+});
 
 
 
