@@ -1198,28 +1198,6 @@
       "quantity": 41,
       "price": 72,
       "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-115",
-      "name": "Yucca Gloriosa",
-      "scientificName": "Yucca gloriosa",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 22,
-      "price": 165.5,
-      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-116",
-      "name": "Plumbago du Cap",
-      "scientificName": "Plumbago auriculata",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 4,
-      "price": 138,
-      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
