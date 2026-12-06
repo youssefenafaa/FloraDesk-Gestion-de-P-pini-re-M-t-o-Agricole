@@ -9,6 +9,9 @@ let affichagePlanete = document.querySelector(".affichage--planete")
 let errorContainer = document.querySelector("#error-container");
 let btnRetry = document.querySelector("#btn-retry");
 
+let erreurMeteo = document.querySelector("#erreur-meteo");
+let retryMeteo = document.querySelector("#retry-meteo");
+
 ///fonction afichage tableau de bord
 function afficherTableauBord(plants) {
 
@@ -465,15 +468,18 @@ butAjouterCity.addEventListener("click", async () => {
         // Afficher les résultats//
         afficherMeteo(data, villeSelect);
 
+        erreurMeteo.classList.add("d-none");
+
     } catch (error) {
-
-        console.error(error);
-        alert("Erreur lors du chargement de la météo");
-
-    }
+    console.error(error);
+    erreurMeteo.classList.remove("d-none");
+}
 
 });
 
+retryMeteo.addEventListener("click", () => {
+    butAjouterCity.click();
+});
 
 // Fonction affichage météo ///
 function afficherMeteo(data, ville) {
