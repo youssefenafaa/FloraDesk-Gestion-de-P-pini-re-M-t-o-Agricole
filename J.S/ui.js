@@ -37,6 +37,15 @@ function afficherTableauBord(plants) {
 function affichage(plants) {
     document.querySelector(".affichage--planete").replaceChildren()
 
+    if (plants.length === 0) {
+    let message = document.createElement("p")
+    message.textContent = "Aucune plante trouvée."
+    message.classList.add("text-center", "text-muted")
+
+    document.querySelector(".affichage--planete").append(message)
+    return;
+}
+
     plants.forEach(plant => {
         let containar = document.createElement("li")
         containar.classList.add('containarplant')
