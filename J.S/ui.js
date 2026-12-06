@@ -296,7 +296,8 @@ function validation() {
     let regexScientificName = /^[a-zA-ZÀ-ÿ\s'-]+$/;
     let regexImage = /^https?:\/\/[^\s]+$/;
     let regexText = /^[\p{L}\p{M}\d\s'’.,()/+-]+$/u;
-    let regexNumber = /^\d+(\.\d+)?$/;
+    let regexQuantity = /^[1-9]\d*$/;
+let regexPrice = /^\d+(\.\d+)?$/;;
 
     if (!regexName.test(name)) {
         alert("Nom invalide");
@@ -328,12 +329,12 @@ function validation() {
         return false;
     }
 
-    if (!regexNumber.test(quantity)) {
+    if (!regexQuantity.test(quantity)) {
         alert("Quantity invalide");
         return false;
     }
 
-    if (!regexNumber.test(price)) {
+    if (!regexPrice.test(price)) {
         alert("Price invalide");
         return false;
     }
