@@ -20,8 +20,8 @@ function afficherTableauBord(plants) {
     let valeurStock = 0;
 
     plants.forEach(plant => {
-        totalStock += Number(plant.quantity);
-        valeurStock += Number(plant.quantity) * Number(plant.price);
+        totalStock += plant.quantity;
+        valeurStock += plant.quantity *plant.price;
     });
 
     document.querySelector(".card_1 h4 strong").textContent = totalReferences;
